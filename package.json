@@ -1,0 +1,55 @@
+{
+  "name": "imagepreparation-lazy-srcset",
+  "version": "0.1.0",
+  "homepage": "",
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "type": "module",
+  "main": "./dist/lazy-srcset.min.js",
+  "exports": {
+    ".": "./dist/lazy-srcset.min.js"
+  },
+  "description": "Automatically prepare fotos for lazy-srcset npm plugin",
+  "author": "",
+  "scripts": {
+    "build": "terser src/index.js -o dist/imagePreparation.min.js -c -m"
+  },
+  "bin": {
+    "image-preparation": "./bin/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "keywords": [
+    "lazyload",
+    "lazy-loading",
+    "images",
+    "responsive-images",
+    "srcset",
+    "webp",
+    "avif",
+    "placeholder",
+    "intersection-observer",
+    "performance",
+    "pagespeed",
+    "lighthouse",
+    "core-web-vitals",
+    "cls",
+    "lcp",
+    "wordpress",
+    "vue",
+    "nuxt",
+    "react",
+    "javascript"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "terser": "^5.48.0"
+  },
+  "dependencies": {
+    "sharp": "^0.35.1"
+  }
+}

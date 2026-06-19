@@ -1,0 +1,14 @@
+#Инициализация пакета
+
+npm init -y
+
+
+
+🔥 СЛЕДУЮЩИЙ ЛОГИЧНЫЙ ШАГ
+
+Если хочешь дальше правильно развивать:
+
+⚡ 1. manifest → versioning (v1 → v2)
+⚡ 2. garbage collector (.store cleanup)
+⚡ 3. incremental rebuild (только изменённые файлы)
+⚡ 4. CLI tool (img-pipeline ./img)
