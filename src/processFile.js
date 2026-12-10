@@ -1,12 +1,9 @@
 import sharp from 'sharp';
 import path from 'path';
 import { saveToCAS } from "./casStore.js";
-import crypto from 'crypto';
 
-export async function processFile(filePath, targetDir, settings, manifest) {
-    const fileName = path.basename(filePath);
-
-    const entry = (manifest.files[fileName] ??= { variants: {} });
+export async function processFile(filePath, targetDir, settings, manifest, bucket) {
+    const entry = (manifest.files[bucket] ??= { variants: {} });
 
     const storeDir = path.join(targetDir, '.store');
 

@@ -2,6 +2,7 @@ import fs from 'fs/promises';
 import path from 'path';
 
 import {processFolder} from './processFolder.js';
+import {loadManifest} from './manifest.js';
 
 const defaults = {
     breakpoints: [1920, 1440, 1280, 1024, 768, 640, 480, 320],
@@ -9,18 +10,8 @@ const defaults = {
     format: 'webp',
     quality: 82,
     inputFormats: ['jpg', 'jpeg', 'png', 'webp', 'avif'],
+    publish: false,
 };
-
-async function isFile(p) {
-    const stat = await fs.stat(p);
-    return stat.isFile();
-}
-
-async function isDir(p) {
-    const stat = await fs.stat(p);
-    return stat.isDirectory();
-}
-
 
 export async function imagePipeline(options = {}) {
     const settings = {
@@ -28,25 +19,28 @@ export async function imagePipeline(options = {}) {
         ...options,
     };
 
-    const root = path.resolve(settings.imagesCollectionDir);
+    const inputPath = path.resolve(settings.imagesCollectionDir);
 
-    const stat = await fs.stat(root);
+    const stat = await fs.stat(inputPath);
 
     // =========================
     // CASE 1: INPUT IS FILE
     // =========================
     if (stat.isFile()) {
-        const dir = path.dirname(root);
-        const fakeFolder = path.join(dir, '_single');
-
-        await fs.mkdir(fakeFolder, { recursive: true });
-
-        return processFolderLikeFile(root, fakeFolder, settings);
+        return processFolder([inputPath], settings, path.dirname(inputPath));
     }
 
     // =========================
     // CASE 2: INPUT IS FOLDER
     // =========================
+    const root = inputPath;
+
+    // Per-photo hash-bucket folders live directly in `root` too; skip them
+    // when looking for subfolders to recurse into, so they're not mistaken
+    // for source folders on the next run.
+    const manifest = await loadManifest(root);
+    const knownBuckets = new Set(Object.keys(manifest.files));
+
     const entries = await fs.readdir(root, { withFileTypes: true });
 
     const folders = [];
@@ -56,6 +50,7 @@ export async function imagePipeline(options = {}) {
         const fullPath = path.join(root, entry.name);
 
         if (entry.isDirectory()) {
+            if (entry.name.startsWith('_') || knownBuckets.has(entry.name)) continue;
             folders.push(fullPath);
         } else {
             files.push(fullPath);
@@ -63,17 +58,14 @@ export async function imagePipeline(options = {}) {
     }
 
     // =========================
-    // CASE 3: MIXED MODE
+    // CASE 3: MIXED MODE (loose files directly in root)
     // =========================
     if (files.length > 0) {
-        const mixedFolder = path.join(root, '_mixed');
-        await fs.mkdir(mixedFolder, { recursive: true });
-
-        await processFolder(files, settings, mixedFolder);
+        await processFolder(files, settings, root);
     }
 
-    // recurse folders
+    // recurse folders, outputs still bucket into root
     for (const folder of folders) {
-        await processFolder(folder, settings);
+        await processFolder(folder, settings, root);
     }
 }

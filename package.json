@@ -17,7 +17,7 @@
     "build": "terser src/index.js -o dist/imagePreparation.min.js -c -m"
   },
   "bin": {
-    "image-preparation": "./bin/cli.js"
+    "image-preparation": "bin/cli.js"
   },
   "files": [
     "dist",
