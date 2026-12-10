@@ -3,6 +3,26 @@
 npm init -y
 
 
+Обновление и заливка пакета
+
+/изменить версию пакета
+вручную в package.json
+{
+  "version": "0.1.1"
+}
+
+/выполнить команду build
+npm run build
+/ посмотреть состав пакета
+npm pack --dry-run
+
+/создать tgz архив
+npm pack
+
+/залить на npm
+npm publish --access public
+
+
 
 🔥 СЛЕДУЮЩИЙ ЛОГИЧНЫЙ ШАГ
 
@@ -12,3 +32,13 @@ npm init -y
 ⚡ 2. garbage collector (.store cleanup)
 ⚡ 3. incremental rebuild (только изменённые файлы)
 ⚡ 4. CLI tool (img-pipeline ./img)
+
+#вытаскивание всех фото из потдиректории и переменовывание с удалением все го остального
+
+i=1
+find . -mindepth 2 -type f -name 'full.jpg' | sort | while read f; do
+    cp "$f" "$(printf '%04d.jpg' $i)"
+    i=$((i+1))
+done
+
+find . -mindepth 1 -type d -exec rm -rf {} +
