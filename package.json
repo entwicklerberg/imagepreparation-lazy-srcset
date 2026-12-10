@@ -1,27 +1,27 @@
 {
   "name": "imagepreparation-lazy-srcset",
-  "version": "0.1.0",
-  "homepage": "",
+  "version": "0.2.0",
+  "homepage": "https://github.com/entwicklerberg/imagepreparation-lazy-srcset#readme",
   "repository": {
     "type": "git",
-    "url": ""
+    "url": "git+https://github.com/entwicklerberg/imagepreparation-lazy-srcset.git"
   },
   "type": "module",
-  "main": "./dist/lazy-srcset.min.js",
+  "main": "./src/index.js",
   "exports": {
-    ".": "./dist/lazy-srcset.min.js"
+    ".": "./src/index.js"
   },
   "description": "Automatically prepare fotos for lazy-srcset npm plugin",
   "author": "",
   "scripts": {
-    "test": "node --test test/",
-    "build": "terser src/index.js -o dist/imagePreparation.min.js -c -m"
+    "test": "node --test test/"
   },
   "bin": {
     "image-preparation": "bin/cli.js"
   },
   "files": [
-    "dist",
+    "bin",
+    "src",
     "README.md"
   ],
   "keywords": [
@@ -47,10 +47,13 @@
     "javascript"
   ],
   "license": "MIT",
-  "devDependencies": {
-    "terser": "^5.48.0"
-  },
   "dependencies": {
     "sharp": "^0.35.1"
+  },
+  "engines": {
+    "node": ">=18.14"
+  },
+  "bugs": {
+    "url": "https://github.com/entwicklerberg/imagepreparation-lazy-srcset/issues"
   }
 }
