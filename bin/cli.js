@@ -1,30 +1,30 @@
 #!/usr/bin/env node
 
 import { imagePipeline } from '../src/index.js';
+import { parseArgs } from '../src/cli-args.js';
 
-const args = process.argv.slice(2);
+async function main() {
+    let opts;
+    try {
+        opts = parseArgs(process.argv.slice(2));
+    } catch (err) {
+        console.error(`Ошибка: ${err.message}`);
+        process.exitCode = 1;
+        return;
+    }
 
-function getArg(flag, defaultValue) {
-    const index = args.indexOf(flag);
-    if (index === -1) return defaultValue;
-    return args[index + 1];
+    try {
+        await imagePipeline({
+            imagesCollectionDir: opts.dir,
+            format: opts.format,
+            quality: opts.quality,
+            breakpoints: opts.breakpoints,
+            publish: opts.publish,
+        });
+    } catch (err) {
+        console.error(err);
+        process.exitCode = 1;
+    }
 }
 
-const dir = args[0] || './img';
-
-const format = getArg('--format', 'webp');
-const quality = Number(getArg('--quality', 82));
-
-const breakpoints = getArg('--breakpoints', '1920, 1440, 1280, 1024, 768, 640, 480, 320')
-    .split(',')
-    .map(Number);
-
-const publish = args.includes('--publish');
-
-await imagePipeline({
-    imagesCollectionDir: dir,
-    format,
-    quality,
-    breakpoints,
-    publish,
-}).catch(console.error);
+await main();
